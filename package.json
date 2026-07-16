@@ -1,0 +1,22 @@
+{
+  "name": "ramakoti",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:server & npm run dev:client",
+    "dev:server": "npm run dev --workspace=@ramakoti/server",
+    "dev:client": "npm run dev --workspace=@ramakoti/client",
+    "dev:api": "npm run dev:server",
+    "dev:web": "npm run dev:client",
+    "build": "npm run build --workspaces --if-present",
+    "build:shared": "npm run build --workspace=@ramakoti/shared",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
